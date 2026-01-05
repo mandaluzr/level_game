@@ -32,3 +32,4 @@ const GameGrid = ({ levelMap, playerPos, enemies, canAccessGoal }) => {
 
 export default GameGrid
 
+
