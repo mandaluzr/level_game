@@ -20,19 +20,25 @@ const getEnemySpriteType = (pattern) => {
 /**
  * Componente que renderiza una celda individual del grid
  */
-const Cell = ({ cellType, x, y, isPlayer, enemy, canAccessGoal }) => {
+const Cell = ({ cellType, x, y, isPlayer, enemy, canAccessGoal, playerMoveKey, isAltTile }) => {
   let cellClass = 'cell'
   if (cellType === CELL_TYPES.WALL) cellClass += ' wall'
   if (cellType === CELL_TYPES.GOAL) cellClass += ' goal'
   if (cellType === CELL_TYPES.SPIKE) cellClass += ' spike'
   if (enemy) cellClass += ' enemy'
   if (isPlayer) cellClass += ' has-player'
+  if (isAltTile && cellType !== CELL_TYPES.WALL) cellClass += ' alt-tile'
 
   return (
     <div className={cellClass}>
-      {/* Jugador */}
+      {/* Jugador - key fuerza re-render para trigger de animación */}
       {isPlayer && (
-        <Sprite type="PLAYER" animated className="player-sprite" />
+        <Sprite 
+          key={playerMoveKey} 
+          type="PLAYER" 
+          animated 
+          className="player-sprite jumping" 
+        />
       )}
 
       {/* Enemigo */}

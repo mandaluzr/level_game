@@ -1,69 +1,153 @@
 import { useState, useEffect } from 'react'
 import { 
-  SPRITE_SIZE, 
   SPRITE_SCALE, 
-  SPRITE_SHEET_PATH,
-  SPRITE_POSITIONS,
-  SPRITE_COLUMNS,
-  CSS_COLORS,
-  USE_CSS_FALLBACK 
+  SPRITE_PATHS,
+  SPRITE_DIMENSIONS,
+  USE_INDIVIDUAL_SPRITES,
+  CSS_COLORS
 } from '../config/sprites'
+import { useTheme } from '../context/ThemeContext'
 import './Sprite.css'
 
 /**
- * Componente que renderiza un sprite del sprite sheet
+ * Obtiene los colores del sprite basándose en el tema actual
+ */
+const getThemedColors = (type, themeColors) => {
+  switch (type) {
+    case 'PLAYER':
+      return { 
+        primary: themeColors.playerPrimary, 
+        secondary: themeColors.playerSecondary, 
+        accent: themeColors.playerSkin 
+      }
+    case 'KEY':
+      return { 
+        primary: themeColors.keyPrimary, 
+        secondary: themeColors.keySecondary, 
+        accent: themeColors.keyPrimary 
+      }
+    case 'DOOR_CLOSED':
+      return { 
+        primary: themeColors.doorPrimary, 
+        secondary: themeColors.doorSecondary, 
+        accent: themeColors.keyPrimary 
+      }
+    case 'COIN':
+      return { 
+        primary: themeColors.coinPrimary, 
+        secondary: themeColors.coinSecondary, 
+        accent: '#fff' 
+      }
+    case 'GOAL':
+      return { 
+        primary: themeColors.goalPrimary, 
+        secondary: themeColors.goalSecondary, 
+        accent: '#fff' 
+      }
+    case 'SPIKE':
+      return { 
+        primary: themeColors.spikePrimary, 
+        secondary: themeColors.spikeSecondary, 
+        accent: '#fff' 
+      }
+    case 'ENEMY_HORIZONTAL':
+      return { 
+        primary: themeColors.enemyHPrimary, 
+        secondary: themeColors.enemyHSecondary, 
+        accent: '#fff' 
+      }
+    case 'ENEMY_VERTICAL':
+      return { 
+        primary: themeColors.enemyVPrimary, 
+        secondary: themeColors.enemyVSecondary, 
+        accent: '#333' 
+      }
+    case 'ENEMY_CHASE':
+      return { 
+        primary: themeColors.enemyChasePrimary, 
+        secondary: themeColors.enemyChaseSecondary, 
+        accent: '#f5f5dc' 
+      }
+    case 'WALL':
+      return { 
+        primary: themeColors.wall, 
+        secondary: themeColors.wallAccent, 
+        accent: themeColors.wallHighlight 
+      }
+    default:
+      return { primary: '#888', secondary: '#666', accent: '#aaa' }
+  }
+}
+
+/**
+ * Componente que renderiza un sprite
+ * Usa imágenes individuales del 0x72 Dungeon Tileset II
  */
 const Sprite = ({ type, animated = false, className = '' }) => {
-  const [spriteSheetLoaded, setSpriteSheetLoaded] = useState(!USE_CSS_FALLBACK)
+  const [imageLoaded, setImageLoaded] = useState(false)
   const [hasError, setHasError] = useState(false)
+  const theme = useTheme()
+  const themedColors = getThemedColors(type, theme.colors)
+
+  const spritePath = SPRITE_PATHS[type]
+  const dimensions = SPRITE_DIMENSIONS[type] || { width: 16, height: 16 }
 
   useEffect(() => {
-    if (USE_CSS_FALLBACK) {
-      setSpriteSheetLoaded(false)
+    if (!USE_INDIVIDUAL_SPRITES || !spritePath) {
+      setImageLoaded(false)
       return
     }
 
     const img = new Image()
     img.onload = () => {
-      setSpriteSheetLoaded(true)
+      setImageLoaded(true)
       setHasError(false)
     }
     img.onerror = () => {
-      setSpriteSheetLoaded(false)
+      setImageLoaded(false)
       setHasError(true)
     }
-    img.src = SPRITE_SHEET_PATH
-  }, [])
+    img.src = spritePath
+  }, [spritePath])
 
-  const position = SPRITE_POSITIONS[type]
-  const colors = CSS_COLORS[type]
-  const size = SPRITE_SIZE * SPRITE_SCALE
-
-  // Renderizar con sprite sheet real
-  if (spriteSheetLoaded && position && !hasError) {
-    const bgPosX = -position.x * SPRITE_SIZE * SPRITE_SCALE
-    const bgPosY = -position.y * SPRITE_SIZE * SPRITE_SCALE
-    const sheetWidth = SPRITE_SIZE * SPRITE_COLUMNS * SPRITE_SCALE
+  // Renderizar con imagen individual
+  if (USE_INDIVIDUAL_SPRITES && spritePath && imageLoaded && !hasError) {
+    const displayWidth = dimensions.width * SPRITE_SCALE
+    const displayHeight = dimensions.height * SPRITE_SCALE
 
     return (
       <div
-        className={`sprite sprite-sheet ${className} ${animated ? 'animated' : ''}`}
+        className={`sprite sprite-image ${className} ${animated ? 'animated' : ''}`}
         style={{
-          width: size,
-          height: size,
-          backgroundImage: `url(${SPRITE_SHEET_PATH})`,
-          backgroundPosition: `${bgPosX}px ${bgPosY}px`,
-          backgroundSize: `${sheetWidth}px auto`,
-          imageRendering: 'pixelated',
+          position: 'absolute',
+          bottom: '2px',
+          left: '0',
+          right: '0',
+          margin: '0 auto',
+          width: 'fit-content',
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'flex-end',
         }}
-      />
+      >
+        <img
+          src={spritePath}
+          alt={type}
+          style={{
+            width: displayWidth,
+            height: displayHeight,
+            imageRendering: 'pixelated',
+            pointerEvents: 'none',
+          }}
+        />
+      </div>
     )
   }
 
   // Fallback CSS
   return (
     <div className={`sprite sprite-css sprite-${type.toLowerCase()} ${className} ${animated ? 'animated' : ''}`}>
-      <CSSSprite type={type} colors={colors} />
+      <CSSSprite type={type} colors={themedColors} />
     </div>
   )
 }

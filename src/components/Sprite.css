@@ -6,6 +6,29 @@
   pointer-events: none;
 }
 
+/* Sprite sheet - pixel art crisp */
+.sprite.sprite-sheet {
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  -ms-interpolation-mode: nearest-neighbor;
+}
+
+/* Individual sprite images */
+.sprite.sprite-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.sprite.sprite-image img {
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  -ms-interpolation-mode: nearest-neighbor;
+  object-fit: contain;
+}
+
 .sprite.animated {
   animation: spriteIdle 0.6s ease-in-out infinite;
 }
@@ -471,5 +494,6 @@
     transparent 8px
   );
 }
+
 
 

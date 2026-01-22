@@ -1,4 +1,5 @@
 import { useGame } from '../hooks/useGame'
+import { ThemeProvider } from '../context/ThemeContext'
 import LevelHeader from './LevelHeader'
 import GameInfo from './GameInfo'
 import GameGrid from './GameGrid'
@@ -35,6 +36,7 @@ const Game = () => {
   } = useGame()
 
   const isLastLevel = currentLevelIndex >= totalLevels - 1
+  const themeName = currentLevel.theme || 'DUNGEON'
 
   const handleRestart = () => {
     restartGame()
@@ -42,6 +44,7 @@ const Game = () => {
   }
 
   return (
+    <ThemeProvider themeName={themeName}>
     <div className="game-container">
       {/* Header con información del nivel */}
       <LevelHeader
@@ -68,6 +71,7 @@ const Game = () => {
         playerPos={playerPos}
         enemies={enemies}
         canAccessGoal={canAccessGoal()}
+        moveCount={moves}
       />
 
       {/* Selector de niveles */}
@@ -100,6 +104,7 @@ const Game = () => {
         <VictoryOverlay onRestart={handleRestart} />
       )}
     </div>
+    </ThemeProvider>
   )
 }
 

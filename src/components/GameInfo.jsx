@@ -27,3 +27,4 @@ const GameInfo = ({ moves, inventory, requiredKeys, requiredCoins, onReset }) =>
 export default GameInfo
 
 
+

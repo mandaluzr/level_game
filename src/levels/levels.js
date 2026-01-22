@@ -35,15 +35,16 @@ export const SPRITES = {
 
 // Definición de niveles
 export const LEVELS = [
-  // ============ NIVEL 1: Tutorial - Solo moverse ============
+  // ============ NIVEL 1: Tutorial - Solo moverse (BOSQUE) ============
   {
     id: 1,
     name: "El Comienzo",
     description: "Llega a la puerta de salida",
+    theme: 'FOREST',
     playerStart: { x: 1, y: 1 },
     requiredKeys: 0,
     requiredCoins: 0,
-    enemies: [], // Sin enemigos
+    enemies: [],
     map: [
       [1, 1, 1, 1, 1, 1, 1, 1],
       [1, 0, 0, 0, 0, 0, 0, 1],
@@ -54,11 +55,12 @@ export const LEVELS = [
     ],
   },
 
-  // ============ NIVEL 2: Introducción a llaves ============
+  // ============ NIVEL 2: Introducción a llaves (BOSQUE) ============
   {
     id: 2,
     name: "La Primera Llave",
     description: "Recoge la llave para abrir la puerta",
+    theme: 'FOREST',
     playerStart: { x: 1, y: 1 },
     requiredKeys: 0,
     requiredCoins: 0,
@@ -73,11 +75,12 @@ export const LEVELS = [
     ],
   },
 
-  // ============ NIVEL 3: Primer enemigo móvil (horizontal) ============
+  // ============ NIVEL 3: Primer enemigo móvil (BOSQUE) ============
   {
     id: 3,
     name: "El Guardián",
     description: "¡Cuidado! El enemigo patrulla horizontalmente",
+    theme: 'FOREST',
     playerStart: { x: 1, y: 4 },
     requiredKeys: 0,
     requiredCoins: 0,
@@ -94,11 +97,12 @@ export const LEVELS = [
     ],
   },
 
-  // ============ NIVEL 4: Enemigo vertical ============
+  // ============ NIVEL 4: Enemigo vertical (NIEVE) ============
   {
     id: 4,
-    name: "Subida Peligrosa",
+    name: "Montaña Helada",
     description: "Recoge la llave, esquiva al fantasma y escapa",
+    theme: 'SNOW',
     playerStart: { x: 1, y: 4 },
     requiredKeys: 0,
     requiredCoins: 0,
@@ -115,11 +119,12 @@ export const LEVELS = [
     ],
   },
 
-  // ============ NIVEL 5: Múltiples enemigos ============
+  // ============ NIVEL 5: Múltiples enemigos (NIEVE) ============
   {
     id: 5,
-    name: "Patrulla Doble",
-    description: "Dos guardianes protegen el tesoro",
+    name: "Ventisca Doble",
+    description: "Dos guardianes protegen el tesoro helado",
+    theme: 'SNOW',
     playerStart: { x: 1, y: 1 },
     requiredKeys: 0,
     requiredCoins: 3,
@@ -138,11 +143,12 @@ export const LEVELS = [
     ],
   },
 
-  // ============ NIVEL 6: Trampas + Enemigos ============
+  // ============ NIVEL 6: Trampas + Enemigos (DESIERTO) ============
   {
     id: 6,
-    name: "Campo de Batalla",
-    description: "Esquiva trampas y enemigos para escapar",
+    name: "Arenas Mortales",
+    description: "Esquiva trampas y enemigos del desierto",
+    theme: 'DESERT',
     playerStart: { x: 1, y: 1 },
     requiredKeys: 0,
     requiredCoins: 0,
@@ -159,11 +165,12 @@ export const LEVELS = [
     ],
   },
 
-  // ============ NIVEL 7: El perseguidor ============
+  // ============ NIVEL 7: El perseguidor (DESIERTO) ============
   {
     id: 7,
-    name: "La Persecución",
+    name: "Tormenta de Arena",
     description: "¡Este enemigo te sigue! Recoge las gemas rápido",
+    theme: 'DESERT',
     playerStart: { x: 1, y: 1 },
     requiredKeys: 0,
     requiredCoins: 4,
@@ -182,11 +189,12 @@ export const LEVELS = [
     ],
   },
 
-  // ============ NIVEL 8: El Laberinto ============
+  // ============ NIVEL 8: El Laberinto (MAZMORRA) ============
   {
     id: 8,
-    name: "El Laberinto",
+    name: "La Mazmorra",
     description: "Recoge 2 llaves, 2 gemas y escapa",
+    theme: 'DUNGEON',
     playerStart: { x: 1, y: 1 },
     requiredKeys: 0,
     requiredCoins: 2,
@@ -208,11 +216,12 @@ export const LEVELS = [
     ],
   },
 
-  // ============ NIVEL 9: Desafío Final ============
+  // ============ NIVEL 9: Desafío Final (CANDY) ============
   {
     id: 9,
-    name: "La Torre Final",
-    description: "Recoge 3 llaves, 4 gemas y ¡cuidado con el perseguidor!",
+    name: "Reino Dulce",
+    description: "El desafío final: 3 llaves, 4 gemas ¡y un perseguidor!",
+    theme: 'CANDY',
     playerStart: { x: 1, y: 8 },
     requiredKeys: 0,
     requiredCoins: 4,
